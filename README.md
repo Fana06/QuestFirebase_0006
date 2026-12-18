@@ -1,30 +1,54 @@
 # QuestFirebase
 
-Aplikasi Manajemen Data Siswa berbasis Android yang dikembangkan menggunakan **Kotlin**, **Jetpack Compose**, **MVVM Architecture**, **Navigation Compose**, dan **Firebase Cloud Firestore**.
+Aplikasi Manajemen Data Siswa berbasis Android yang dikembangkan menggunakan Kotlin, Jetpack Compose, MVVM Architecture, Navigation Compose, dan Firebase Cloud Firestore.
 
----
+## Identitas Proyek
 
-## 📌 Identitas Proyek
-* **Nama Proyek:** QuestFirebase
-* **Package Name:** `com.fana06.questfirebase`
-* **Application ID:** `com.fana06.questfirebase`
-* **Database:** Firebase Cloud Firestore
-* **UI Framework:** Jetpack Compose (Material 3)
-* **Arsitektur:** MVVM (Model-View-ViewModel) dengan Repository Pattern & Dependency Injection (ContainerApp)
+| Informasi | Detail |
+|---|---|
+| Nama aplikasi | QuestFirebase |
+| Package Name | `com.fana06.questfirebase` |
+| Application ID | `com.fana06.questfirebase` |
+| Bahasa pemrograman | Kotlin |
+| UI Framework | Jetpack Compose |
+| Design System | Material 3 |
+| Arsitektur | MVVM |
+| Database | Firebase Cloud Firestore |
+| Navigation | Navigation Compose |
+| Minimum Android | Android 7.0 (API 24) |
 
----
+## Fitur Utama
 
-## 🚀 Fitur Utama
-1. **Daftar Siswa (Home):** Menampilkan seluruh data siswa yang tersimpan di Cloud Firestore. Menampilkan pesan *Empty State* ketika data kosong.
-2. **Tambah Data Siswa (Entry):** Form penambahan siswa baru dengan validasi input (nama, alamat, nomor telepon).
-3. **Detail Siswa:** Menampilkan informasi detail siswa berdasarkan `idSiswa` menggunakan `SavedStateHandle`.
-4. **Edit Data Siswa:** Memperbarui data siswa di Firestore dengan mengisi form otomatis dari data sebelumnya.
-5. **Hapus Data Siswa:** Menghapus data siswa dari Firestore dengan dialog konfirmasi (`AlertDialog`).
-6. **Penanganan Status (UI State):** Loading, Success, dan Error Handling pada setiap halaman.
+1. **Daftar Siswa:** Menampilkan data siswa dari Cloud Firestore dan menyediakan tampilan ketika data masih kosong.
+2. **Tambah Siswa:** Menambahkan data siswa melalui formulir dengan validasi nama, alamat, dan nomor telepon.
+3. **Detail Siswa:** Menampilkan informasi siswa berdasarkan ID.
+4. **Edit Siswa:** Memperbarui data siswa yang tersimpan di Firestore.
+5. **Hapus Siswa:** Menghapus data dengan dialog konfirmasi.
+6. **UI State:** Menangani kondisi loading, success, dan error.
 
----
+## Teknologi
 
-## 🛠️ Arsitektur & Struktur Proyek
+- Kotlin 2.0.21
+- Android Gradle Plugin 8.7.3
+- Jetpack Compose
+- Material 3
+- Navigation Compose 2.8.5
+- Firebase BOM 33.7.0
+- Firebase Cloud Firestore
+- Google Services Plugin 4.4.2
+- Java 17
+
+## Arsitektur Aplikasi
+
+Aplikasi menerapkan pola Model-View-ViewModel (MVVM) dengan Repository Pattern.
+
+- **Model:** Mengelola struktur data siswa.
+- **View:** Menampilkan halaman dan menerima interaksi pengguna.
+- **ViewModel:** Mengelola state dan logika presentasi.
+- **Repository:** Menangani operasi data dengan Firebase Firestore.
+- **ContainerApp:** Menyediakan dependensi repository untuk aplikasi.
+
+## Struktur Direktori
 
 ```text
 com.fana06.questfirebase/
@@ -34,20 +58,25 @@ com.fana06.questfirebase/
 ├── repositori/
 │   ├── ContainerApp.kt
 │   └── RepositorySiswa.kt
+├── ui/
+│   └── theme/
+│       ├── Color.kt
+│       ├── Theme.kt
+│       └── Type.kt
 ├── view/
 │   ├── HalamanHome.kt
 │   ├── HalamanEntry.kt
 │   ├── HalamanDetail.kt
 │   ├── HalamanEdit.kt
 │   ├── SiswaTopAppBar.kt
-│   ├── route/
-│   │   ├── DestinasiNavigasi.kt
-│   │   ├── DestinasiHome.kt
-│   │   ├── DestinasiEntry.kt
-│   │   ├── DestinasiDetail.kt
-│   │   └── DestinasiEdit.kt
-│   └── controlNavigasi/
-│       └── PetaNavigasi.kt
+│   ├── controlNavigasi/
+│   │   └── PetaNavigasi.kt
+│   └── route/
+│       ├── DestinasiHome.kt
+│       ├── DestinasiEntry.kt
+│       ├── DestinasiDetail.kt
+│       ├── DestinasiEdit.kt
+│       └── DestinasiNavigasi.kt
 └── viewmodel/
     ├── HomeViewModel.kt
     ├── EntryViewModel.kt
@@ -56,43 +85,88 @@ com.fana06.questfirebase/
     └── PenyediaViewModel.kt
 ```
 
----
+## Persyaratan
 
-## 📸 Tangkapan Layar (Screenshots)
+Sebelum menjalankan proyek, pastikan perangkat pengembangan telah memiliki:
 
-### 1. Home (Data Kosong)
-![Home Data Kosong](docs/screenshots/01_home_empty.png)
+- Android Studio.
+- JDK 17.
+- Android SDK dengan API 35.
+- Koneksi internet.
+- Akun Google untuk konfigurasi Firebase.
 
-### 2. Form Tambah Siswa
-![Form Tambah Siswa](docs/screenshots/02_form_tambah.png)
+## Instalasi dan Konfigurasi
 
-### 3. Home (2 Data)
-![Home Multi Data](docs/screenshots/03_home_multi_data.png)
+1. Clone repository:
 
-### 4. Detail Siswa
-![Detail Siswa](docs/screenshots/04_detail_siswa.png)
+```bash
+git clone https://github.com/Fana06/QuestFirebase_0006.git
+```
 
-### 5. Form Edit Siswa
-![Form Edit Siswa](docs/screenshots/05_form_edit.png)
+2. Buka folder proyek melalui Android Studio.
+3. Tunggu proses Gradle Sync selesai.
+4. Buat proyek Firebase sendiri melalui Firebase Console.
+5. Tambahkan aplikasi Android dengan package name:
 
-### 6. Konfirmasi Hapus
-![Konfirmasi Hapus](docs/screenshots/06_konfirmasi_hapus.png)
+```text
+com.fana06.questfirebase
+```
 
-### 7. Home (Data Setelah Dihapus)
-![Home Setelah Dihapus](docs/screenshots/07_home_after_delete.png)
+6. Unduh `google-services.json` dari Firebase Console.
+7. Letakkan file tersebut di direktori:
 
-### 8. Bukti Data Masuk ke Firebase
-![Firestore Console Input](docs/screenshots/08_firebase_console_add.png)
+```text
+app/google-services.json
+```
 
-### 9. Bukti Data Terhapus dari Firebase
-![Firestore Console Delete](docs/screenshots/09_firebase_console_delete.png)
+8. Aktifkan Cloud Firestore pada proyek Firebase.
+9. Jalankan aplikasi menggunakan emulator atau perangkat Android.
 
----
+**Catatan:** File `google-services.json` tidak disertakan dalam repository. Setiap pengguna harus menggunakan konfigurasi Firebase miliknya sendiri.
 
-## ⚙️ Persyaratan Gradle & Dependencies
-* **Gradle Wrapper:** 9.6.0
-* **AGP:** 8.7.3
-* **Kotlin:** 2.0.21
-* **Compose BOM:** 2024.12.01
-* **Firebase BOM:** 33.7.0
-* Dependency dikelola terpusat melalui `gradle/libs.versions.toml` (Version Catalog).
+## Menjalankan Aplikasi
+
+Melalui Android Studio:
+
+1. Pilih konfigurasi aplikasi `app`.
+2. Pilih emulator atau perangkat Android.
+3. Klik tombol **Run**.
+
+Atau melalui terminal:
+
+```bash
+./gradlew assembleDebug
+```
+
+Untuk Windows PowerShell:
+
+```powershell
+.\gradlew.bat assembleDebug
+```
+
+## Build APK
+
+Jalankan perintah:
+
+```powershell
+.\gradlew.bat assembleDebug
+```
+
+Hasil APK dapat ditemukan pada:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+## Database
+
+Aplikasi menggunakan Firebase Cloud Firestore sebagai penyimpanan data siswa. Operasi data meliputi:
+
+- Create: Menambahkan data siswa.
+- Read: Mengambil dan menampilkan data siswa.
+- Update: Memperbarui data siswa.
+- Delete: Menghapus data siswa.
+
+## Lisensi
+
+Proyek ini dikembangkan untuk keperluan pembelajaran dan pengembangan aplikasi mobile.
