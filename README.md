@@ -170,3 +170,9 @@ Aplikasi menggunakan Firebase Cloud Firestore sebagai penyimpanan data siswa. Op
 ## Lisensi
 
 Proyek ini dikembangkan untuk keperluan pembelajaran dan pengembangan aplikasi mobile.
+
+
+
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/d9a8e04a-57c3-4de7-a16a-1e5deef0abff" />
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/cb526619-0d07-41b6-84b4-abd46ed2a991" />
+
