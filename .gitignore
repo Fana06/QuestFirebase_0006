@@ -12,3 +12,21 @@
 .cxx
 local.properties
 .java_backup/
+
+# Android Studio
+.idea/
+*.iml
+
+# Gradle
+.gradle/
+**/build/
+
+# Local configuration
+local.properties
+
+# Firebase configuration
+app/google-services.json
+
+# Backup
+.java_backup/
+app/src/main/java_backup/
